@@ -9,8 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: 下载源码包
         run: |
-          curl -fL --retry 3 -o /tmp/src.zip "https://aka.doubaocdn.com/s/EOkn5KWsRO"
-          ls -l /tmp/src.zip
+          code=$(curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -H "Referer: https://www.doubao.com/" -o /tmp/src.zip -w "%{http_code}" "https://aka.doubaocdn.com/s/EOkn5KWsRO")
+          echo "http=$code"
+          ls -l /tmp/src.zip || true
+          [ "$code" = "200" ]
       - name: 解压到仓库
         run: |
           unzip -o /tmp/src.zip -d .
