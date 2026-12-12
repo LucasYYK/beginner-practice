@@ -1,0 +1,74 @@
+// JavaScript 入门题：在浏览器控制台或 Node 里都能练
+// 允许 // 注释，允许最后一项多一个逗号。
+[
+  {
+    "type": "选择",
+    "topic": "输出",
+    "question": "在浏览器控制台输出一行内容用？",
+    "options": ["print()", "console.log()", "cout", "printf()"],
+    "answer": "B",
+    "explain": "JS 用 console.log()，它输出到开发者工具的控制台。"
+  },
+  {
+    "type": "选择",
+    "topic": "变量",
+    "question": "声明一个之后不再改的变量，推荐用？",
+    "options": ["var", "let", "const", "static"],
+    "answer": "C",
+    "explain": "const 声明后不能重新赋值；会变的值用 let。var 是老写法，有作用域坑，新代码基本不用。"
+  },
+  {
+    "type": "选择",
+    "topic": "相等判断",
+    "question": "1 === \"1\" 的结果是？",
+    "options": ["true", "false", "报错", "undefined"],
+    "answer": "B",
+    "explain": "=== 是全等：类型也要一样。== 会做类型转换，所以 1 == \"1\" 是 true，实际开发建议一律用 ===。"
+  },
+  {
+    "type": "选择",
+    "topic": "数组",
+    "question": "往数组 arr 末尾加一个元素用？",
+    "options": ["arr.append(x)", "arr.push(x)", "arr.add(x)", "arr.insert(x)"],
+    "answer": "B",
+    "explain": "JS 数组用 push；Python 才是 append，两门语言这里常被记混。"
+  },
+  {
+    "type": "选择",
+    "topic": "字符串",
+    "question": "把变量名插进字符串，最方便的写法是？",
+    "options": ["用 + 拼", "用反引号 `hello ${name}`", "用 %s", "用 .format()"],
+    "answer": "B",
+    "explain": "反引号是模板字符串，${} 里面可以直接写变量或表达式。"
+  },
+  {
+    "type": "选择",
+    "topic": "函数",
+    "question": "const add = (a, b) => a + b; 这种写法叫？",
+    "options": ["普通函数声明", "箭头函数", "类方法", "生成器"],
+    "answer": "B",
+    "explain": "箭头函数，单表达式可以省略 return；它和普通函数的区别主要在 this 的指向。"
+  },
+  {
+    "type": "输出",
+    "topic": "类型",
+    "question": "下面输出什么？\nconsole.log(typeof 123)",
+    "answer": "number",
+    "explain": "JS 只有一种数字类型 number，整数和小数不分家。"
+  },
+  {
+    "type": "选择",
+    "topic": "类型",
+    "question": "typeof null 的结果是？",
+    "options": ["null", "object", "undefined", "boolean"],
+    "answer": "B",
+    "explain": "这是 JS 早期实现留下的历史 bug，一直没修；判断 null 要用 x === null。"
+  },
+  {
+    "type": "判断",
+    "topic": "语句结尾",
+    "question": "JS 每条语句必须写分号，否则一定报错。",
+    "answer": "错",
+    "explain": "JS 会自动补分号（ASI），多数情况不写也能跑；但有些换行位置会踩坑，团队一般统一加或不加。"
+  }
+]

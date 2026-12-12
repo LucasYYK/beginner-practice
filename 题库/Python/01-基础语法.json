@@ -1,0 +1,112 @@
+// Python 入门题：给刚学完 C++ 或零基础的人过渡用
+// 加题直接追加一个 { } 对象；允许 // 注释，允许最后一项多一个逗号。
+[
+  {
+    "type": "选择",
+    "topic": "输出",
+    "question": "Python 打印一行文字用哪个函数？",
+    "options": ["cout", "print()", "printf()", "echo"],
+    "answer": "B",
+    "explain": "print 是 Python 内置函数，直接 print(\"hi\") 就能输出，不用包含头文件。"
+  },
+  {
+    "type": "选择",
+    "topic": "变量",
+    "question": "Python 里写 a = 10，这行的含义是？",
+    "options": ["声明 a 是 int 类型并赋值", "把 10 装进名字 a 里，类型由值决定", "定义常量", "语法错误，必须先写类型"],
+    "answer": "B",
+    "explain": "Python 是动态类型：变量本身没有类型标签，类型跟着值走。a 以后还能被赋成字符串。"
+  },
+  {
+    "type": "选择",
+    "topic": "缩进",
+    "question": "Python 用什么来表示代码块（比如 if 里面包含哪些行）？",
+    "options": ["大括号 { }", "缩进", "begin / end", "分号"],
+    "answer": "B",
+    "explain": "Python 靠缩进划分代码块，所以缩进不是排版好看，是语法。"
+  },
+  {
+    "type": "选择",
+    "topic": "判断",
+    "question": "if 语句那一行的末尾需要加什么符号？",
+    "options": ["分号 ;", "冒号 :", "大括号 {", "什么都不加"],
+    "answer": "B",
+    "explain": "Python 的 if / for / def / while 行尾都是冒号，下一行开始缩进写内容。"
+  },
+  {
+    "type": "判断",
+    "topic": "注释",
+    "question": "Python 的单行注释用 // 开头。",
+    "answer": "错",
+    "explain": "Python 用 # 开头表示单行注释；// 在 Python 里是整除运算符。"
+  },
+  {
+    "type": "选择",
+    "topic": "字符串",
+    "question": "a = \"3\"，b = 4，执行 a + b 会怎样？",
+    "options": ["得到 \"34\"", "得到 7", "报错 TypeError", "得到 4"],
+    "answer": "C",
+    "explain": "字符串和整数不能直接相加，Python 不会偷偷转换，会抛 TypeError。要转换得写 int(a) + b 或 a + str(b)。"
+  },
+  {
+    "type": "选择",
+    "topic": "列表",
+    "question": "往列表 lst 末尾追加一个元素用哪个方法？",
+    "options": ["lst.add(x)", "lst.push(x)", "lst.append(x)", "lst.insert(x)"],
+    "answer": "C",
+    "explain": "Python 列表用 append 追加到末尾；insert 需要指定位置。"
+  },
+  {
+    "type": "选择",
+    "topic": "字典",
+    "question": "取字典 d 里键 \"name\" 的值，写法是？",
+    "options": ["d.name", "d[\"name\"]", "d->name", "d.get(name)"],
+    "answer": "B",
+    "explain": "字典用中括号取键值。d.get(\"name\") 也能取，但键名要加引号，且取不到时返回 None 而不报错。"
+  },
+  {
+    "type": "选择",
+    "topic": "函数",
+    "question": "定义函数用哪个关键字？",
+    "options": ["function", "def", "func", "void"],
+    "answer": "B",
+    "explain": "Python 用 def 定义函数，例如 def add(a, b): 然后缩进写 return a + b。"
+  },
+  {
+    "type": "选择",
+    "topic": "循环",
+    "question": "想让 i 依次取 0、1、2、3、4，写法是？",
+    "options": ["for i in range(5):", "for (i = 0; i < 5; i++)", "for i = 0 to 4", "loop i from 0 to 4"],
+    "answer": "A",
+    "explain": "range(5) 生成 0 到 4 的整数序列，注意不含 5。"
+  },
+  {
+    "type": "输出",
+    "topic": "运算",
+    "question": "下面这段输出什么？\nprint(7 // 2)",
+    "answer": "3",
+    "explain": "// 是整除，只保留商的整数部分；7 / 2 才是 3.5。"
+  },
+  {
+    "type": "填空",
+    "topic": "输入",
+    "question": "input() 读进来的一律是什么类型？（填两个字）",
+    "answer": "字符串|str|string",
+    "explain": "input 永远返回字符串，要当数字用得自己 int() 或 float() 转换。"
+  },
+  {
+    "type": "判断",
+    "topic": "语句结尾",
+    "question": "Python 每行语句结尾必须写分号。",
+    "answer": "错",
+    "explain": "Python 用换行分隔语句，分号可以不写，写了也不报错但不推荐。"
+  },
+  {
+    "type": "选择",
+    "topic": "长度",
+    "question": "求列表或字符串的长度用？",
+    "options": ["len(x)", "x.length", "x.size()", "length(x)"],
+    "answer": "A",
+    "explain": "Python 用内置函数 len(x)，不是方法。"
+  }
+]

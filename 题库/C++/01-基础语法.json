@@ -1,0 +1,144 @@
+// 01 基础语法：头文件、命名空间、基本结构
+// 加题就在这里往下追加一个 { } 对象，保存后在程序里按 6 重新加载即可。
+// 允许 // 注释，允许每项最后一个逗号。
+[
+  {
+    "type": "选择",
+    "topic": "头文件",
+    "question": "用 cout 打印文字，必须包含哪个头文件？",
+    "options": ["<stdio.h>", "<iostream>", "<string>", "<cmath>"],
+    "answer": "B",
+    "explain": "cout 和 cin 定义在 iostream 里，没有它连输出都写不了。"
+  },
+  {
+    "type": "选择",
+    "topic": "头文件",
+    "question": "用 string 类型存文字，需要哪个头文件？",
+    "options": ["<iostream>", "<string>", "<cstring>", "不需要"],
+    "answer": "B",
+    "explain": "std::string 在 string 里；cstring 提供的是 C 风格字符串函数，不是这个。"
+  },
+  {
+    "type": "选择",
+    "topic": "头文件",
+    "question": "C 风格的 printf 来自哪个头文件？",
+    "options": ["<iostream>", "<cstdio> 或 <stdio.h>", "<string>", "<cmath>"],
+    "answer": "B",
+    "explain": "printf 属于 C 标准输入输出库，C++ 里写 cstdio，兼容写法是 stdio.h。"
+  },
+  {
+    "type": "选择",
+    "topic": "基本结构",
+    "question": "C++ 程序从哪个函数开始执行？",
+    "options": ["start()", "main()", "run()", "init()"],
+    "answer": "B",
+    "explain": "main 是唯一入口，名字固定不能改。"
+  },
+  {
+    "type": "选择",
+    "topic": "基本结构",
+    "question": "每条普通语句结尾必须写什么？",
+    "options": ["冒号", "分号", "逗号", "句号"],
+    "answer": "B",
+    "explain": "分号是 C++ 语句的句号，漏写直接编译报错。"
+  },
+  {
+    "type": "选择",
+    "topic": "基本结构",
+    "question": "int main() 里的 int 表示什么？",
+    "options": ["参数个数", "函数返回值的类型", "变量名", "注释"],
+    "answer": "B",
+    "explain": "它声明 main 返回一个整数，所以末尾要写 return 0;"
+  },
+  {
+    "type": "选择",
+    "topic": "基本结构",
+    "question": "#include 一般写在哪里？",
+    "options": ["文件任意位置都行", "文件最顶部", "main 函数内部", "文件最后一行"],
+    "answer": "B",
+    "explain": "头文件必须写在用到它之前，惯例放在文件最上面。"
+  },
+  {
+    "type": "选择",
+    "topic": "基本结构",
+    "question": "把 .cpp 源码变成 .exe 的过程叫什么？",
+    "options": ["解释", "编译并链接", "反编译", "解析"],
+    "answer": "B",
+    "explain": "C++ 是编译型语言，先编译成机器码，再链接成 exe。"
+  },
+  {
+    "type": "选择",
+    "topic": "基本结构",
+    "question": "C++ 源文件常见的后缀是？",
+    "options": [".c", ".cpp", ".py", ".h"],
+    "answer": "B",
+    "explain": ".c 走 C 规则，.cpp 走 C++ 规则；.h 是头文件。"
+  },
+  {
+    "type": "选择",
+    "topic": "基本结构",
+    "question": "单行注释用哪种写法？",
+    "options": ["/* 注释 */", "// 注释", "# 注释", "<!-- 注释 -->"],
+    "answer": "B",
+    "explain": "// 管到行尾，/* */ 可以跨多行，# 是预处理指令不是注释。"
+  },
+  {
+    "type": "选择",
+    "topic": "命名空间",
+    "question": "using namespace std; 的作用是什么？",
+    "options": ["引入头文件", "省略 std:: 前缀", "定义一个命名空间", "加快编译速度"],
+    "answer": "B",
+    "explain": "它让你直接写 cout 而不用写 std::cout；不写这句也能跑，只是要带前缀。"
+  },
+  {
+    "type": "选择",
+    "topic": "命名空间",
+    "question": "std::cout 里的 :: 这个符号叫什么？",
+    "options": ["双冒号注释", "作用域解析符", "类型转换符", "位运算符"],
+    "answer": "B",
+    "explain": "意思是到 std 这个命名空间里去找 cout。IPv6 里的 :: 只是省略连续的 0，两者无关。"
+  },
+  {
+    "type": "选择",
+    "topic": "命名空间",
+    "question": "using namespace std; 一般写在哪里？",
+    "options": ["main 函数内部", "include 之后、main 之前", "文件最末尾", "必须写在 main 第一行"],
+    "answer": "B",
+    "explain": "写在全局位置，后面整个文件都生效。"
+  },
+  {
+    "type": "判断",
+    "topic": "变量类型",
+    "question": "C++ 里一个变量定义好之后，可以中途把它改成另一种类型。",
+    "answer": "错",
+    "explain": "类型在定义时就锁死了，int 变量永远装不了字符串，要换只能新开一个变量。"
+  },
+  {
+    "type": "判断",
+    "topic": "C/C++",
+    "question": "C++ 里可以直接使用 C 语言的 printf 函数。",
+    "answer": "对",
+    "explain": "C++ 保留了 C 标准库，引 cstdio 或 stdio.h 就能用 printf，注意占位符要对得上。"
+  },
+  {
+    "type": "判断",
+    "topic": "C/C++",
+    "question": "int a = 3.9; 这行会编译报错。",
+    "answer": "错",
+    "explain": "不会报错，只是小数部分被砍掉，a 变成 3。能编译但结果不是你想要的，更容易踩坑。"
+  },
+  {
+    "type": "判断",
+    "topic": "C/C++",
+    "question": "同一段代码保存成 .c 和 .cpp，编译时的检查严格程度可能不一样。",
+    "answer": "对",
+    "explain": ".cpp 走 C++ 规则，类型检查更严；有些 C 能过的写法放到 C++ 会直接报错。"
+  },
+  {
+    "type": "判断",
+    "topic": "基本结构",
+    "question": "C++ 的语句末尾用中文分号也能编译通过。",
+    "answer": "错",
+    "explain": "中文标点是全角字符，编译器不认，必须用英文半角分号。这是新手最常见的报错之一。"
+  }
+]

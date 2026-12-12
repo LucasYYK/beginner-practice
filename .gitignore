@@ -1,0 +1,16 @@
+# 编译产物
+*.exe
+*.o
+app_res.o
+
+# 运行期文件
+ai.json
+错题本.txt
+
+# 抓取来的第三方教程：不进仓库，自己跑 fetch-tutorial.ps1
+学习/
+
+# 本地草稿
+main.cpp.bak
+_patch_*.txt
+icon_source.png

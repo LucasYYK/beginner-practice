@@ -1,0 +1,89 @@
+// C 语言入门题：和 C++ 共用一大半语法，差别集中在头文件和 I/O
+// 允许 // 注释，允许最后一项多一个逗号。
+[
+  {
+    "type": "选择",
+    "topic": "头文件",
+    "question": "C 语言里用 printf 输出，必须包含哪个头文件？",
+    "options": ["<iostream>", "<stdio.h>", "<string.h>", "<stdlib.h>"],
+    "answer": "B",
+    "explain": "printf 声明在 stdio.h 里。C 语言没有 iostream，那是 C++ 的。"
+  },
+  {
+    "type": "选择",
+    "topic": "程序结构",
+    "question": "C 程序的入口函数是？",
+    "options": ["void start()", "int main()", "def main()", "Main()"],
+    "answer": "B",
+    "explain": "C 从 main 开始执行，标准写法是 int main(void) 并在末尾 return 0。"
+  },
+  {
+    "type": "判断",
+    "topic": "语句结尾",
+    "question": "C 语言每条语句末尾要写分号。",
+    "answer": "对",
+    "explain": "和 Python 不同，C 用分号结束语句，漏写分号是最常见的编译错误之一。"
+  },
+  {
+    "type": "选择",
+    "topic": "变量",
+    "question": "C 语言定义变量，正确写法是？",
+    "options": ["a = 10;", "int a = 10;", "var a = 10;", "let a = 10;"],
+    "answer": "B",
+    "explain": "C 是静态类型：定义时必须写类型，之后这个变量只能装 int。"
+  },
+  {
+    "type": "选择",
+    "topic": "数组",
+    "question": "int a[3]; 这个数组的合法下标是？",
+    "options": ["1、2、3", "0、1、2", "0、1、2、3", "任意整数"],
+    "answer": "B",
+    "explain": "C 数组下标从 0 开始，长度 3 就是 0、1、2，访问 a[3] 属于越界。"
+  },
+  {
+    "type": "选择",
+    "topic": "指针",
+    "question": "int *p; 行里的 * 表示什么？",
+    "options": ["乘法", "p 是指向 int 的指针", "取 p 的地址", "注释"],
+    "answer": "B",
+    "explain": "定义时的 * 表示类型是指针；用的时候 *p 才是「取这个地址里存的值」。"
+  },
+  {
+    "type": "填空",
+    "topic": "字符串",
+    "question": "C 字符串靠什么字符表示结束？（填一个符号或名称）",
+    "answer": "\\0|'\\0'|空字符|NUL",
+    "explain": "C 没有字符串类型，用字符数组加结尾的 '\\0' 表示，printf 靠它判断在哪停。"
+  },
+  {
+    "type": "选择",
+    "topic": "输入",
+    "question": "scanf(\"%d\", &n) 里为什么 n 前面要加 &？",
+    "options": ["语法要求，可省略", "因为要把 n 的地址交给 scanf，让它往里写值", "表示 n 是常量", "取 n 的相反数"],
+    "answer": "B",
+    "explain": "C 只有传地址才能改到外面的变量，&n 就是 n 的地址。"
+  },
+  {
+    "type": "输出",
+    "topic": "格式符",
+    "question": "printf(\"%d\", 3.7) 这种写法的问题是？",
+    "options": ["没问题，会输出 3.7", "%d 只按整数解释，double 应改用 %f", "会崩溃", "会输出 0"],
+    "answer": "B",
+    "explain": "格式符和参数类型必须匹配，double 要用 %f，用 %d 属于未定义行为。"
+  },
+  {
+    "type": "选择",
+    "topic": "与 C++ 的区别",
+    "question": "下面哪一项是 C 有、而标准 C++ 里没有（或写法不同）的？",
+    "options": ["结构体 struct", "printf / scanf 这种函数式 I/O", "指针", "数组"],
+    "answer": "B",
+    "explain": "struct、指针、数组两边都有；C++ 额外提供 cin/cout 这类流式 I/O，printf 在 C++ 里也能用但需要 cstdio。"
+  },
+  {
+    "type": "判断",
+    "topic": "编译",
+    "question": "一份合法的 C 代码，通常也能被 C++ 编译器接受。",
+    "answer": "对",
+    "explain": "大体上 C 是 C++ 的子集，但也有坑，比如 C 里 void* 能隐式转换，C++ 里不行。"
+  }
+]

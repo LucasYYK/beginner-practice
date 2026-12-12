@@ -1,0 +1,202 @@
+// 02 变量、输入输出、运算符、分支循环
+[
+  {
+    "type": "选择",
+    "topic": "变量类型",
+    "question": "int a = 3.9; 之后 a 的值是？",
+    "options": ["4", "3", "3.9", "编译报错"],
+    "answer": "B",
+    "explain": "赋给 int 会直接砍掉小数部分，不做四舍五入。"
+  },
+  {
+    "type": "选择",
+    "topic": "变量类型",
+    "question": "想存一个小数 3.14，应该用什么类型？",
+    "options": ["int", "double", "char", "bool"],
+    "answer": "B",
+    "explain": "double 是双精度浮点，最常用的小数类型。"
+  },
+  {
+    "type": "选择",
+    "topic": "变量类型",
+    "question": "'A' 和 \"A\" 的区别是？",
+    "options": ["完全一样", "单引号是字符，双引号是字符串", "单引号是字符串", "都不合法"],
+    "answer": "B",
+    "explain": "单引号包一个字符，双引号包一串字符，混用会报错。"
+  },
+  {
+    "type": "选择",
+    "topic": "变量类型",
+    "question": "下面哪个是合法的变量名？",
+    "options": ["2num", "my-age", "my_age", "int"],
+    "answer": "C",
+    "explain": "不能数字开头、不能带减号、不能和关键字重名，下划线可以用。"
+  },
+  {
+    "type": "选择",
+    "topic": "输入输出",
+    "question": "cout << \"a\" << 1; 屏幕上显示什么？",
+    "options": ["a 1", "a1", "a 换行 1", "报错"],
+    "answer": "B",
+    "explain": "<< 只是依次往下接，中间不会自动加空格。"
+  },
+  {
+    "type": "选择",
+    "topic": "输入输出",
+    "question": "想让输出换行，除了 endl 还能写什么？",
+    "options": ["\\t", "\\n", "\\r", "\\\\n"],
+    "answer": "B",
+    "explain": "\\n 是换行转义符，效果和 endl 一样，但不会刷新缓冲区。"
+  },
+  {
+    "type": "选择",
+    "topic": "输入输出",
+    "question": "endl 和 \"\\n\" 相比，多做了什么？",
+    "options": ["多输出一个空行", "额外刷新输出缓冲区", "什么都不多做", "会清屏"],
+    "answer": "B",
+    "explain": "endl 是换行加 flush；批量输出时用 \\n 更快。"
+  },
+  {
+    "type": "选择",
+    "topic": "运算符",
+    "question": "7 / 2 在 C++ 里的结果是？",
+    "options": ["3.5", "3", "4", "报错"],
+    "answer": "B",
+    "explain": "两个整数相除，结果还是整数，小数被丢掉。"
+  },
+  {
+    "type": "选择",
+    "topic": "运算符",
+    "question": "5 / 2.0 的结果是？",
+    "options": ["2", "2.5", "3", "报错"],
+    "answer": "B",
+    "explain": "只要有一边是小数，结果就是小数。"
+  },
+  {
+    "type": "选择",
+    "topic": "运算符",
+    "question": "7 % 3 的结果是？",
+    "options": ["2", "1", "3", "0"],
+    "answer": "B",
+    "explain": "% 是取余数，7 除以 3 商 2 余 1。"
+  },
+  {
+    "type": "选择",
+    "topic": "运算符",
+    "question": "a += 5; 等价于？",
+    "options": ["a = 5;", "a = a + 5;", "a = a - 5;", "a = a * 5;"],
+    "answer": "B",
+    "explain": "+= 是「先算再加回去」的简写。"
+  },
+  {
+    "type": "选择",
+    "topic": "运算符",
+    "question": "int i = 0; i++; 之后 i 是几？",
+    "options": ["0", "1", "2", "不确定"],
+    "answer": "B",
+    "explain": "i++ 就是 i = i + 1，只加 1。"
+  },
+  {
+    "type": "选择",
+    "topic": "分支循环",
+    "question": "if (a = 5) 这种写法的问题是什么？",
+    "options": ["没有小括号", "把比较写成了赋值", "少分号", "没问题"],
+    "answer": "B",
+    "explain": "= 是赋值，== 才是比较。这个写法会让 a 变成 5，而且判断永远为真。"
+  },
+  {
+    "type": "选择",
+    "topic": "分支循环",
+    "question": "if 的条件必须用什么包起来？",
+    "options": ["大括号", "小括号", "方括号", "引号"],
+    "answer": "B",
+    "explain": "if (条件) 的小括号不能省，后面的代码块才用大括号。"
+  },
+  {
+    "type": "选择",
+    "topic": "分支循环",
+    "question": "for (int i = 0; i < 3; i++) 的循环体执行几次？",
+    "options": ["2 次", "3 次", "4 次", "无限次"],
+    "answer": "B",
+    "explain": "i 依次是 0、1、2，共 3 次；i 变成 3 时条件不成立就退出。"
+  },
+  {
+    "type": "选择",
+    "topic": "分支循环",
+    "question": "while 循环什么时候结束？",
+    "options": ["执行一次就结束", "条件变成假时结束", "条件为真时结束", "不会结束"],
+    "answer": "B",
+    "explain": "while 是「条件为真就一直转」，条件为假才跳出。"
+  },
+  {
+    "type": "选择",
+    "topic": "基本结构",
+    "question": "main 函数结尾的 return 0; 表示什么？",
+    "options": ["返回变量 0", "告诉系统程序正常结束", "输出 0", "必须返回 0 个值"],
+    "answer": "B",
+    "explain": "返回 0 是「一切正常」，非 0 一般表示出错。"
+  },
+  {
+    "type": "输出",
+    "topic": "运算符",
+    "question": "int a = 8, b = 3; cout << a / b;",
+    "answer": "2",
+    "explain": "整数除法，8 / 3 得 2。"
+  },
+  {
+    "type": "输出",
+    "topic": "运算符",
+    "question": "int a = 8, b = 3; cout << a % b;",
+    "answer": "2",
+    "explain": "8 除以 3 余 2。"
+  },
+  {
+    "type": "输出",
+    "topic": "运算符",
+    "question": "int a = 5; a += 2; cout << a * 2;",
+    "answer": "14",
+    "explain": "先 a 变 7，再 7 * 2 = 14。"
+  },
+  {
+    "type": "输出",
+    "topic": "运算符",
+    "question": "cout << 1 + 2 * 3;",
+    "answer": "7",
+    "explain": "先乘后加，结果是 7。"
+  },
+  {
+    "type": "输出",
+    "topic": "分支循环",
+    "question": "int i = 0; while (i < 2) { cout << i; i++; }",
+    "answer": "01",
+    "explain": "输出 0 后自增，再输出 1，然后条件为假，退出。"
+  },
+  {
+    "type": "填空",
+    "topic": "变量类型",
+    "question": "写一行代码，定义一个整数变量 n 并赋值为 10（以分号结尾）。",
+    "answer": "int n = 10;|int n=10;",
+    "explain": "类型在前，变量名在中，等号赋值，分号收尾。"
+  },
+  {
+    "type": "填空",
+    "topic": "输入输出",
+    "question": "从键盘读入一个整数存进变量 n，写出这一行。",
+    "answer": "cin >> n;|cin>>n;",
+    "explain": "cin 用 >> 把输入送进变量，方向别写反。"
+  },
+  {
+    "type": "填空",
+    "topic": "输入输出",
+    "question": "用 cout 输出文字「你好」并换行，写出这一行。",
+    "answer": "cout << \"你好\" << endl;|cout<<\"你好\"<<endl;",
+    "explain": "文字要双引号，endl 负责换行。"
+  },
+  {
+    "type": "填空",
+    "topic": "运算符",
+    "question": "计算 10 除以 3 的余数，把表达式写出来。",
+    "answer": "10 % 3|10%3",
+    "explain": "% 是取余运算符。"
+  }
+]
