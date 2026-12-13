@@ -1,0 +1,22 @@
+name: import-gui
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: |
+          curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" "https://aka.doubaocdn.com/s/DtcuT9UpZs" -o pkg.zip
+          unzip -o pkg.zip -d .
+          ls -l
+      - name: commit
+        run: |
+          git config user.name LucasYYK
+          git config user.email 341529053+LucasYYK@users.noreply.github.com
+          git add -A
+          git commit -m "fix(gui): 控件挂不到主窗口 + 选语言即开练 + 换行与DPI" || echo nothing
+          git push
