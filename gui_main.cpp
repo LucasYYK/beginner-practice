@@ -985,7 +985,15 @@ static HINSTANCE g_inst;
 static int S(int v) { return MulDiv(v, g_dpi, 96); }
 
 static void setText(HWND h, const std::string& utf8) {
-    if (h) SetWindowTextW(h, utf8ToWide(utf8).c_str());
+    if (!h) return;
+    // 编辑框只认 \r\n，单独一个 \n 会被吞掉，显示时直接粘成一行
+    std::string crlf;
+    crlf.reserve(utf8.size() + 16);
+    for (size_t i = 0; i < utf8.size(); ++i) {
+        if (utf8[i] == '\n' && (i == 0 || utf8[i - 1] != '\r')) crlf += "\r\n";
+        else crlf += utf8[i];
+    }
+    SetWindowTextW(h, utf8ToWide(crlf).c_str());
 }
 
 static fs::path selfDir() {
@@ -1134,14 +1142,17 @@ static void layout(HWND hwnd) {
     const int btnW = S(72);
     const int rightBlock = btnW * 2 + S(18);
     SetWindowPos(g_ans, nullptr, pad, y, Wc - 2 * pad - rightBlock, rh, SWP_NOZORDER);
-    SetWindowPos(g_submit, nullptr, Wc - pad - btnW * 2 - S(8), y, btnW, rh, SWP_NOZORDER);
-    SetWindowPos(g_nextBtn, nullptr, Wc - pad - btnW, y, btnW, rh, SWP_NOZORDER);
+    SetWindowPos(g_submit, HWND_TOP, Wc - pad - btnW * 2 - S(8), y, btnW, rh, SWP_SHOWWINDOW);
+    SetWindowPos(g_nextBtn, HWND_TOP, Wc - pad - btnW, y, btnW, rh, SWP_SHOWWINDOW);
+    InvalidateRect(g_submit, nullptr, TRUE);
+    InvalidateRect(g_nextBtn, nullptr, TRUE);
     SetWindowPos(g_ai, nullptr, pad, y + rh + S(6), S(140), rh, SWP_NOZORDER);
     y += rh + S(6) + rh + S(8);
 
     int infoH = Hc - y - pad;
     if (infoH < S(70)) infoH = S(70);
     SetWindowPos(g_info, nullptr, pad, y, Wc - 2 * pad, infoH, SWP_NOZORDER);
+    RedrawWindow(hwnd, nullptr, nullptr, RDW_INVALIDATE | RDW_ALLCHILDREN | RDW_UPDATENOW);
 }
 
 static void showPanel(HWND hwnd) {
@@ -1358,7 +1369,7 @@ static void nextQuestion(HWND hwnd) {
         else if (rate >= 50) os << "评价：及格线附近，建议点「重做错题」。";
         else os << "评价：别急，去「学习模式」把这一章再看一遍。";
         setText(g_question, os.str());
-        setText(g_info, "想再来一轮就点「重新开始」或「随机 10 题」。");
+        setText(g_info, "想再来一轮就点「从头再刷」或「随机 10 题」。");
         EnableWindow(g_submit, FALSE);
         EnableWindow(g_nextBtn, FALSE);
         updateStatus();
@@ -1432,8 +1443,10 @@ static void askAI(HWND hwnd) {
     }
 }
 
+static HWND g_main = nullptr;   // 主窗口句柄，控件统一挂它下面
+
 static HWND mk(const wchar_t* cls, const wchar_t* text, DWORD style, int id, HFONT f) {
-    HWND h = CreateWindowExW(0, cls, text, WS_CHILD | style, 0, 0, 10, 10, GetActiveWindow(),
+    HWND h = CreateWindowExW(0, cls, text, WS_CHILD | style, 0, 0, 10, 10, g_main,
                              reinterpret_cast<HMENU>(static_cast<INT_PTR>(id)), g_inst, nullptr);
     if (h && f) SendMessageW(h, WM_SETFONT, reinterpret_cast<WPARAM>(f), TRUE);
     return h;
@@ -1444,7 +1457,7 @@ static void createControls(HWND hwnd) {
                                  WS_VSCROLL, 0, 0, 100, 200, hwnd,
                              reinterpret_cast<HMENU>(static_cast<INT_PTR>(ID_LANG)), g_inst, nullptr);
 
-    g_seq      = mk(L"BUTTON", L"重新开始", WS_VISIBLE | BS_PUSHBUTTON, ID_SEQ, g_fontBold);
+    g_seq      = mk(L"BUTTON", L"从头再刷", WS_VISIBLE | BS_PUSHBUTTON, ID_SEQ, g_fontBold);
     g_rand     = mk(L"BUTTON", L"随机 10 题", WS_VISIBLE | BS_PUSHBUTTON, ID_RAND, g_fontBold);
     g_wrongBtn = mk(L"BUTTON", L"重做错题", WS_VISIBLE | BS_PUSHBUTTON, ID_WRONG, g_fontBold);
     g_study    = mk(L"BUTTON", L"学习模式", WS_VISIBLE | BS_PUSHBUTTON, ID_STUDY, g_fontBold);
@@ -1485,6 +1498,7 @@ static void createControls(HWND hwnd) {
 static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     switch (msg) {
         case WM_CREATE: {
+            g_main = hwnd;
             g_dpi = 96;
             HDC dc = GetDC(hwnd);
             if (dc) {
@@ -1501,12 +1515,21 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             g_fontQ = CreateFontW(-MulDiv(13, g_dpi, 72), 0, 0, 0, FW_NORMAL, 0, 0, 0,
                                   DEFAULT_CHARSET, OUT_TT_PRECIS, CLIP_DEFAULT_PRECIS,
                                   CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"Microsoft YaHei");
+            {   // 按真实 DPI 重设窗口大小，否则 125%/150% 缩放下布局会溢出被裁
+                RECT rc = {0, 0, S(960), S(700)};
+                AdjustWindowRect(&rc, WS_OVERLAPPEDWINDOW, FALSE);
+                SetWindowPos(hwnd, nullptr, 0, 0, rc.right - rc.left, rc.bottom - rc.top,
+                             SWP_NOMOVE | SWP_NOZORDER);
+            }
             createControls(hwnd);
             app.exeDir = selfDir();
             app.langs = scanLangs(app.exeDir / L"题库");
             refreshLangCombo();
             reloadBank(hwnd);
             showPanel(hwnd);
+            // 选中第一门语言直接开刷，别让人对着空窗口发呆
+            if (!app.langs.empty()) startSet(hwnd, 0);
+            if (!app.langs.empty()) SetFocus(g_lang);
             return 0;
         }
         case WM_SIZE:
@@ -1526,6 +1549,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                 if (sel >= 0 && sel < static_cast<int>(app.langs.size())) {
                     app.langIdx = sel;
                     reloadBank(hwnd);
+                    startSet(hwnd, 0);   // 选完语言立刻开始，不用再找按钮
                 }
                 return 0;
             }
@@ -1537,6 +1561,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                 app.studyView = false;
                 showPanel(hwnd);
                 reloadBank(hwnd);
+                if (!app.bank.questions.empty()) startSet(hwnd, 0);
                 return 0;
             }
             if (id == ID_SUBMIT) { submitAnswer(hwnd); return 0; }
@@ -1608,7 +1633,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR cmdLine, int show) {
     }
 
     HWND hwnd = CreateWindowExW(0, wc.lpszClassName, L"编程新手练习器",
-                                WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT,
+                                WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, CW_USEDEFAULT, CW_USEDEFAULT,
                                 MulDiv(960, 96, 96), 700, nullptr, nullptr, inst, nullptr);
     if (!hwnd) return 1;
 
