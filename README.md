@@ -2,7 +2,7 @@
 
 一个给初学者用的命令行刷题器：题库外置成 JSON，不重新编译就能加题；支持多门语言、错题本、内置教程和可选的 AI 讲解。
 
-用 C++17 写的，单个 `.exe`，静态链接，不装运行库也能跑。
+用 C++17 + Win32 原生 API 写的，单个 `.exe`，静态链接，不装运行库也能跑。默认编译出来是**图形界面版**（无控制台黑框），另附一个命令行版源码。
 
 ## 功能
 
@@ -16,7 +16,8 @@
 ## 目录结构
 
 ```
-practice.exe
+图形界面版.exe      <- 图形界面版（build.ps1 默认产出 practice-gui.exe）
+命令行版.exe        <- 命令行版（build.ps1 -Target cli）
 ai.json                  ← 首次运行自动生成，AI 配置
 错题本.txt                ← 运行后生成
 题库/
@@ -31,7 +32,18 @@ ai.json                  ← 首次运行自动生成，AI 配置
 
 ## 编译
 
-Windows + MinGW-w64（g++ 13 以上即可）：
+Windows + MinGW-w64（g++ 13 以上即可）。
+
+```powershell
+pwsh -File build.ps1                 # 图形界面版 -> practice-gui.exe
+pwsh -File build.ps1 -Target cli     # 命令行版 -> practice.exe
+```
+
+手工命令（GUI 版关键是 -mwindows -municode -DUNICODE，少一个就没有窗口或找不到入口）：
+
+```powershell
+g++ -std=c++17 -O0 -static -mwindows -municode -DUNICODE -D_UNICODE -finput-charset=UTF-8 -fexec-charset=UTF-8 -Wall -Wextra gui_main.cpp app_res.o -o practice-gui.exe -lwinhttp -lgdi32 -luser32
+```
 
 ```powershell
 g++ -std=c++17 -O0 -static -finput-charset=UTF-8 -fexec-charset=UTF-8 `
